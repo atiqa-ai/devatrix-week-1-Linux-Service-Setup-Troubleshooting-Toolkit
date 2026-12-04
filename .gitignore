@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+logs/
+run/
+*.pid
+*.log
+__pycache__/
+*.pyc
+*.tmp
+*.swp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

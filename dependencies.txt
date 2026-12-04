@@ -1,0 +1,11 @@
+Linux (Ubuntu 22.04/24.04 or another compatible Linux distribution)
+Linux kernel with pidfd support (5.3+; signal support required)
+Python 3.9+ (standard library only; pidfd_open and pidfd_send_signal required)
+Bash, Git, curl
+iproute2 (ss)
+libc-bin (getent)
+procps (ps)
+coreutils (chmod, stat, mkdir, cp, nohup, cat, head, tail, ls, sleep, rm)
+util-linux (flock)
+grep
+No pip packages or external datasets required.
