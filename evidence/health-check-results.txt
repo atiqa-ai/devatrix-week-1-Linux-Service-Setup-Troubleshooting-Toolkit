@@ -18,7 +18,7 @@ State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
 === Restart Service ===
 Process status: PID record missing
 Service started: http://127.0.0.1:8080/ (PID 113109)
-Log: /home/mavkaaa_/projects/devatrix-week-1/logs/service.log
+Log: /home/lab-user/projects/devatrix-week-1/logs/service.log
 Start exit code: 0
 === Test 03: Recovered Service ===
 Process: running (PID 113109)
