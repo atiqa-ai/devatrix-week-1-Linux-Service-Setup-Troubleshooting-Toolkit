@@ -1,4 +1,12 @@
-Status: PENDING — no lab execution evidence recorded.
-Commands: pending
-Actual output: pending
-Result: pending
+=== First Setup Execution ===
+Setup complete.
+Web directory: /home/mavkaaa_/projects/devatrix-week-1/run/www
+Log file: /home/mavkaaa_/projects/devatrix-week-1/logs/service.log
+=== Second Setup Execution ===
+Setup complete.
+Web directory: /home/mavkaaa_/projects/devatrix-week-1/run/www
+Log file: /home/mavkaaa_/projects/devatrix-week-1/logs/service.log
+=== File Integrity Verification ===
+run/www/index.html: OK
+run/www/permission-test.txt: OK
+logs/service.log: OK

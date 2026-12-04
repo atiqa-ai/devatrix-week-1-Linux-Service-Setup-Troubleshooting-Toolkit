@@ -1,4 +1,38 @@
-Status: PENDING — no lab execution evidence recorded.
-Commands: pending
-Actual output: pending
-Result: pending
+=== Fault 01: Wrong Port ===
+2026-12-04T23:21:21+05:00
+=== Baseline Verification ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:21:21 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+
+=== Fault Simulation ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying 127.0.0.1:8081...
+* connect to 127.0.0.1 port 8081 from 127.0.0.1 port 43464 failed: Connection refused
+* Failed to connect to 127.0.0.1 port 8081 after 0 ms: Could not connect to server
+
+* closing connection #0
+curl: (7) Failed to connect to 127.0.0.1 port 8081 after 0 ms: Could not connect to server
+Curl exit code: 7
+=== Port Investigation ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=110973,fd=3))
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+=== Recovery Verification ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:21:21 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+

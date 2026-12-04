@@ -1,4 +1,93 @@
-Status: PENDING — no lab execution evidence recorded.
-Commands: pending
-Actual output: pending
-Result: pending
+=== Networking Investigation ===
+2026-12-04T23:20:25+05:00
+=== Local Hostname Resolution ===
+::1             localhost
+127.0.0.1       STREAM localhost
+127.0.0.1       DGRAM  
+127.0.0.1       RAW    
+=== Local Host Configuration ===
+127.0.0.1 localhost
+::1     ip6-localhost ip6-loopback
+=== DNS Lookup Demonstration ===
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	example.com
+Address: 172.66.147.243
+Name:	example.com
+Address: 104.20.23.154
+Name:	example.com
+Address: 2606:4700:10::ac42:93f3
+Name:	example.com
+Address: 2606:4700:10::6814:179a
+
+=== Listening TCP Port ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=110973,fd=3))
+=== HTTP Request Trace ===
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying 127.0.0.1:8080...
+* Established connection to localhost (127.0.0.1 port 8080) from 127.0.0.1 port 53550 
+* using HTTP/1.x
+> GET / HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+* HTTP 1.0, assume close after body
+< HTTP/1.0 200 OK
+< Server: SimpleHTTP/0.6 Python/3.14.4
+< Date: Fri, 04 Dec 2026 18:20:25 GMT
+< Content-type: text/html
+< Content-Length: 1162
+< Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+< 
+{ [1162 bytes data]
+100   1162 100   1162   0      0 807.0k      0                              0100   1162 100   1162   0      0 770.9k      0                              0100   1162 100   1162   0      0 737.8k      0                              0
+* shutting down connection #0
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devatrix Linux Service</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f3f6fa; color: #14243a; margin: 0; }
+    main { max-width: 680px; margin: 12vh auto; padding: 2rem; background: white; border: 1px solid #dce3ec; border-radius: 12px; }
+    small { text-transform: uppercase; letter-spacing: .12em; color: #49637f; }
+    h1 { margin: .6rem 0; }
+    .status { color: #146c43; font-weight: 600; }
+    code { background: #edf1f5; padding: .2rem .4rem; border-radius: 4px; }
+    @media (max-width: 760px) { main { margin: 2rem 1rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <small>Devatrix Technologies · Week 1</small>
+    <h1>Devatrix Linux Service</h1>
+    <p class="status">HTTP service reachable</p>
+    <p>This sample page is served locally by Python's built-in HTTP server.</p>
+    <p>Linux service setup, lifecycle management, networking and troubleshooting toolkit.</p>
+    <p>Service health is validated separately using <code>health.sh</code>.</p>
+  </main>
+</body>
+</html>
+=== HTTP Response Headers ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:20:25 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+
+=== HTTP Status Code ===
+200

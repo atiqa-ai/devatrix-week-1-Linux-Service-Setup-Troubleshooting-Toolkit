@@ -1,4 +1,91 @@
-Status: PENDING — no lab execution evidence recorded.
-Commands: pending
-Actual output: pending
-Result: pending
+=== Service Validation ===
+2026-12-04T23:18:14+05:00
+=== HTTP Response ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:18:14 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+
+=== Recorded PID ===
+110973
+=== Running Process ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+mavkaaa_  110973    5421  0 23:17 pts/1    00:00:00 python3 -u -m http.server 8080 --bind 127.0.0.1 --directory /home/mavkaaa_/projects/devatrix-week-1/run/www
+=== Process Identity Validation ===
+110973 8080
+=== Listening TCP Port ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=110973,fd=3))
+=== Service Logs ===
+Serving HTTP on 127.0.0.1 port 8080 (http://127.0.0.1:8080/) ...
+127.0.0.1 - - [04/Dec/2026 23:17:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:17:51] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:18:00] "GET /?utm_source=chatgpt.com HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:18:01] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 23:18:01] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 23:18:14] "HEAD / HTTP/1.1" 200 -
+=== PID Before Duplicate Start ===
+110973
+=== Duplicate Startup Attempt ===
+Service already running (PID 110973, port 8080).
+=== PID After Duplicate Start ===
+110973
+=== Final Post-Fault Validation ===
+2026-12-04T23:22:18+05:00
+=== Process Identity ===
+112606 8080
+=== Service PID ===
+112606
+=== TCP Port ===
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=112606,fd=3))
+=== Main Application ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:22:18 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+
+=== Permission Test File ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0     29   0      0   0      0      0      0                              0  0     29   0      0   0      0      0      0                              0  0     29   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:22:18 GMT
+Content-type: text/plain
+Content-Length: 29
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+
+=== File Permissions ===
+644 run/www/permission-test.txt
+=== Recent Logs ===
+127.0.0.1 - - [04/Dec/2026 23:17:51] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:18:00] "GET /?utm_source=chatgpt.com HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:18:01] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 23:18:01] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 23:18:14] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:19:57] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:20:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:20:25] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:20:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:21:21] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:21:21] "HEAD / HTTP/1.1" 200 -
+Serving HTTP on 127.0.0.1 port 8080 (http://127.0.0.1:8080/) ...
+127.0.0.1 - - [04/Dec/2026 23:21:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:21:40] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:22:06] "GET /permission-test.txt HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:22:06] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 23:22:06] "GET /permission-test.txt HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 23:22:06] "GET /permission-test.txt HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:22:18] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:22:18] "HEAD /permission-test.txt HTTP/1.1" 200 -

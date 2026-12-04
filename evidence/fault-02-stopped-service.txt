@@ -1,4 +1,57 @@
-Status: PENDING — no lab execution evidence recorded.
-Commands: pending
-Actual output: pending
-Result: pending
+=== Fault 02: Stopped Service ===
+2026-12-04T23:21:40+05:00
+=== Baseline Process ===
+Original PID: 110973
+UID          PID    PPID  C STIME TTY          TIME CMD
+mavkaaa_  110973    5421  0 23:17 pts/1    00:00:00 python3 -u -m http.server 8080 --bind 127.0.0.1 --directory /home/mavkaaa_/projects/devatrix-week-1/run/www
+=== Fault Simulation ===
+Service stopped safely.
+Stop exit code: 0
+=== Process Investigation ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+=== Listening Port Investigation ===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+=== Failed HTTP Request ===
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying 127.0.0.1:8080...
+* connect to 127.0.0.1 port 8080 from 127.0.0.1 port 50030 failed: Connection refused
+* Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+
+* closing connection #0
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Could not connect to server
+Curl exit code: 7
+=== Log Investigation ===
+Serving HTTP on 127.0.0.1 port 8080 (http://127.0.0.1:8080/) ...
+127.0.0.1 - - [04/Dec/2026 23:17:28] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:17:51] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:18:00] "GET /?utm_source=chatgpt.com HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:18:01] code 404, message File not found
+127.0.0.1 - - [04/Dec/2026 23:18:01] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [04/Dec/2026 23:18:14] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:19:57] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:20:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:20:25] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:20:25] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:21:21] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [04/Dec/2026 23:21:21] "HEAD / HTTP/1.1" 200 -
+=== Corrective Action ===
+Process status: PID record missing
+Service started: http://127.0.0.1:8080/ (PID 112606)
+Log: /home/mavkaaa_/projects/devatrix-week-1/logs/service.log
+=== New Process ===
+112606
+=== Recovery Verification ===
+112606 8080
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=112606,fd=3))
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0  0   1162   0      0   0      0      0      0                              0
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:21:40 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:16:00 GMT
+
