@@ -1,79 +1,257 @@
-[# Linux Service Setup & Troubleshooting Toolkit
+# Linux Service Setup & Troubleshooting Toolkit
 
-Devatrix Technologies — Week 1: Linux, Git & Networking Foundations.
+**Devatrix Technologies — Week 1 | Linux, Git & Networking Foundations**
 
-## Problem and solution
+A Linux service should be easy to start, straightforward to diagnose when it fails, and safe to stop. This toolkit automates those operations for a local HTTP service and provides a reproducible lab for investigating network, process and file permission failures.
 
-Manual service setup, unreliable process identification and unclear network failures make basic Linux operations difficult to reproduce. This toolkit automates local service setup, startup and shutdown, captures logs, verifies service health and provides a structured troubleshooting lab. The application is a small HTML page served by Python's standard-library HTTP server.
+## Overview
 
-## Requirements
+Manual service setup can lead to inconsistent configurations, duplicate processes and unsafe shutdowns. This project uses Bash to automate service management, Python to serve a sample HTML page, and standard Linux utilities to investigate failures and verify recovery.
 
-Use a personal Linux lab VM as a non-root user, with Bash, Python 3.9+, Linux pidfd support, Git, curl, ss, getent and standard utilities. See [dependencies.txt](dependencies.txt). No pip packages, cloud accounts or paid services are required. On compatible Ubuntu systems, missing tools can be installed with `sudo apt install python3 git curl iproute2 libc-bin procps coreutils util-linux grep bash` if necessary. Do not run the toolkit itself with sudo.
+The toolkit covers:
+
+- Idempotent setup with prerequisite checks and runtime directory creation.
+- Controlled service startup and shutdown with PID tracking and persistent logs.
+- Health checks for process identity, TCP listening address, HTTP status and expected page content.
+- DNS, hostname resolution, TCP and HTTP request investigation.
+- Controlled fault simulations, root cause analysis and recovery.
+- Process safety testing, fresh-clone validation and Git-based collaboration.
+
+## Technology Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Bash | Setup, lifecycle automation and health checks |
+| Python 3 | Local HTTP server and process identity validation |
+| Linux `/proc` and pidfd | Process inspection and safe signalling |
+| curl | HTTP requests, response validation and connectivity testing |
+| ss | TCP listening port inspection |
+| getent / nslookup | Hostname resolution and DNS investigation |
+| Git / GitHub | Version control, feature branches and pull requests |
+| HTML / CSS | Sample application served by the toolkit |
 
 ## Architecture
 
-`Bash scripts -> Python HTTP server -> local HTML page`
+```mermaid
+flowchart TD
+    A["Linux Lab Environment"] --> B["Bash Lifecycle Management"]
+    A --> C["Python HTTP Server"]
+    A --> D["Service Health Check"]
 
-The server binds to 127.0.0.1 (loopback) on TCP port 8080 by default. The source page is copied into `run/www/`; logs and process identity are kept outside the served directory. The Python helper validates process ownership, command line, executable, start time and boot ID before sending SIGTERM through a Linux pidfd. A lifecycle lock serializes setup, start and stop operations.
+    B --> B1["Setup · Start · Stop"]
+    B --> B2["Python Process Guard"]
+    B --> B3["Lifecycle Lock & PID Record"]
+    B --> B4["Service Logs"]
 
-## Setup and operation
+    B1 -->|Manage service| C
+    B2 -->|Verify process identity| C
 
-From the repository root:
+    C --> C1["127.0.0.1:8080"]
+    C1 --> C2["index.html"]
+    C1 --> C3["permission-test.txt"]
+
+    D --> D1["Process Identity"]
+    D --> D2["TCP Listening Port"]
+    D --> D3["HTTP Response & Content"]
+
+    classDef primary fill:#163A5F,stroke:#163A5F,color:#fff
+    classDef component fill:#E8F0F8,stroke:#527DA5,color:#163A5F
+    classDef detail fill:#F5F7FA,stroke:#94A3B8,color:#334155
+
+    class A primary
+    class B,C,D component
+    class B1,B2,B3,B4,C1,C2,C3,D1,D2,D3 detail
+```
+
+The service binds to the loopback interface and listens on TCP port 8080 by default. Runtime content is stored in `run/www/`; service logs and the process identity record remain outside the served directory.
+
+Before signalling a process, the Python helper checks its ownership, executable, command line, start time and boot ID. Shutdown uses SIGTERM through a Linux pidfd rather than signalling an unverified numeric PID. A lifecycle lock serializes setup, startup and shutdown operations.
+
+## Repository Structure
+
+```text
+.
+├── src/
+│   ├── common.sh
+│   ├── setup.sh
+│   ├── start.sh
+│   ├── stop.sh
+│   ├── health.sh
+│   ├── process_guard.py
+│   └── web/index.html
+├── docs/                    # Networking, troubleshooting, QA and Git workflow
+├── evidence/                # Recorded test outputs and visual evidence
+├── .env.example
+├── .gitignore
+├── dependencies.txt
+└── README.md
+```
+
+The complete structure includes the health-check feature and final QA evidence. The `run/` and `logs/` directories are created locally during setup and excluded from version control.
+
+## Getting Started
+
+### Prerequisites
+
+Use a personal Linux lab environment as a non-root user. The toolkit requires Bash, Python 3.9+ with Linux pidfd support, Git, curl, `ss`, `getent` and standard Linux utilities. See [dependencies.txt](dependencies.txt) for details.
+
+On compatible Ubuntu systems, install missing dependencies if needed:
+
+```bash
+sudo apt install python3 git curl iproute2 libc-bin procps coreutils util-linux grep bash
+```
+
+No Python packages, cloud accounts or paid infrastructure are required. Do not run the toolkit itself with `sudo`.
+
+### Clone the repository
+
+The complete health-check implementation was tested on `feature/health-check`. Until that feature is merged, clone the tested branch:
+
+```bash
+git clone --branch feature/health-check https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit.git
+cd devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit
+```
+
+### 1. Set up the environment
 
 ```bash
 ./src/setup.sh
 ./src/setup.sh
+```
+
+Setup creates the runtime directory, sample page, permission-test file and log file. Running it again preserves existing runtime content. The lab test confirmed that all three file checksums remained unchanged after repeated setup.
+
+<img src="https://github.com/user-attachments/assets/49c075f5-1a6b-49db-b79a-44e3827bbf2a" alt="Repeated setup and SHA-256 file integrity checks" width="1100" />
+
+### 2. Start the service
+
+```bash
 ./src/start.sh
 curl --noproxy '*' -i http://127.0.0.1:8080/
+```
+
+Open `http://127.0.0.1:8080/` in a browser on the same Linux machine. The sample application returned HTTP 200 during testing. Repeating the startup command while the managed service was running preserved its PID.
+
+<img src="https://github.com/user-attachments/assets/23cd371a-380d-4cf5-9f4d-c20597a27191" alt="Devatrix sample application running on localhost port 8080" width="1000" />
+
+### 3. Check service health
+
+```bash
 ./src/health.sh
 head -n 1 run/service.pid
 ss -ltnp 'sport = :8080'
 tail -n 20 logs/service.log
+```
+
+The health script verifies process identity, the listening endpoint, HTTP 200 and expected application content. It returns exit code 0 for a healthy service and a nonzero code when validation fails.
+
+<img src="https://github.com/user-attachments/assets/bae40cfb-3813-4c92-84e0-3223d0a653a1" alt="Service health check showing PID, TCP port and HTTP validation" width="1100" />
+
+### 4. Stop the service
+
+```bash
 ./src/stop.sh
 ```
 
-The health script is introduced through the required feature-branch pull request. The full sequence assumes that change is present. `setup.sh` preserves existing runtime page, permission-test file and logs; after editing the source page, stop the service and explicitly copy the updated source to `run/www/index.html` if desired. Setup does not automatically repair an intentionally restricted file.
+The stop script terminates only the verified managed process and removes its PID record. Repeated shutdown was tested successfully without signalling another process.
 
-The default port is 8080; to start on an alternative unused non-privileged port, use `SERVICE_PORT=8082 ./src/start.sh`. Stop the existing instance first. Health and stop read the port from the recorded process identity. `.env.example` documents the configuration; scripts do not automatically source `.env` files. Commands in the documentation assume the default port.
+### Configuration
 
-## Verified lab results — 4 December 2026
+| Setting | Value |
+| --- | --- |
+| Bind address | `127.0.0.1` |
+| Default port | `8080` |
+| Runtime web directory | `run/www/` |
+| PID record | `run/service.pid` |
+| Service log | `logs/service.log` |
+
+To use a different unused, non-privileged port, stop the existing service first:
+
+```bash
+./src/stop.sh
+SERVICE_PORT=8082 ./src/start.sh
+./src/health.sh
+```
+
+The health and stop scripts read the recorded port. `.env.example` documents the configuration; the scripts do not automatically load `.env` files. Examples elsewhere in the documentation use port 8080.
+
+Setup does not overwrite an existing runtime page or repair intentionally restricted file permissions. After editing the source page, stop the service and explicitly copy the updated page to the runtime directory if needed:
+
+```bash
+./src/stop.sh
+cp src/web/index.html run/www/index.html
+```
+
+## Networking Investigation
+
+The lab traced a request from hostname resolution through the TCP connection to the HTTP response. The `localhost` name resolved to loopback addresses, an external DNS lookup resolved `example.com`, and curl connected to the service on `127.0.0.1:8080` and received HTTP 200.
+
+```bash
+getent hosts localhost
+getent ahostsv4 localhost
+ss -ltnp 'sport = :8080'
+curl --noproxy '*' -4 -v http://localhost:8080/
+```
+
+See the [networking investigation](docs/networking.md) and [recorded network outputs](evidence/networking-outputs.txt).
+
+## Troubleshooting and Recovery
+
+Three controlled failures were reproduced in the lab. Each was investigated using Linux diagnostic commands and resolved by addressing its root cause.
+
+| Failure scenario | Observed symptom | Corrective action | Recovery |
+| --- | --- | --- | --- |
+| Wrong port | Connection refused; curl exit 7 | Request the actual listening port, 8080 | HTTP 200 |
+| Stopped service | No listener; curl exit 7 | Restart the managed service | HTTP 200 |
+| File permission failure | Permission denied; HTTP 404 | Restore the test file permissions from `000` to `644` | HTTP 200 |
+
+The permission test demonstrated that an HTTP 404 does not always mean the file is missing. The file still existed, but Python's HTTP server could not read it. File inspection identified the permission problem, and restoring access recovered the response.
+
+<img src="https://github.com/user-attachments/assets/fa0f795b-9ead-4cef-90fb-10dcda96e3d5" alt="File permission fault showing denied access and successful HTTP recovery" width="1100" />
+
+See [troubleshooting notes](docs/troubleshooting.md) for the investigation steps, root causes and recorded evidence.
+
+## Process Safety and QA
+
+Safety tests confirmed that the toolkit rejected startup when another process occupied port 8080, refused to signal an unrelated process referenced by a stale PID record, removed that stale record and handled repeated shutdown safely.
+
+<img src="https://github.com/user-attachments/assets/80ecd7e4-41eb-423e-803b-2b4731e50789" alt="Occupied-port and stale PID protection test outputs" width="1100" />
+
+### Test Results
+
+The following results were recorded on 4 December 2026 using a normal Linux user account. The tested environment included Python 3.14.4, Git 2.53.0, curl 8.18.0 and iproute2 6.19.0.
 
 | Validation | Observed result |
-|---|---|
-| Setup idempotency | Two consecutive setups; all three SHA-256 checks passed |
-| Local HTTP service | HTTP 200; 1,162-byte HTML page; loopback port 8080 |
-| Duplicate startup | PID unchanged (110973) |
-| Wrong port / stopped service | Connection refused (curl exit 7); HTTP 200 restored |
-| File permissions | Mode 644 → 000 → 644; HTTP 200 → 404 → 200 |
-| Health check | Healthy / stopped / recovered exit codes 0 / 1 / 0 |
-| Occupied port | Start refused (exit 1); disposable listener survived |
-| Stale PID record | Unrelated sleep process survived; stale record removed |
-| Fresh clone | Setup twice, start, HTTP 200, health and stop succeeded |
+| --- | --- |
+| Setup integrity | 3/3 SHA-256 checks passed |
+| Mandatory fault scenarios | 3/3 reproduced and resolved |
+| Health-check scenarios | 3/3 passed (healthy, stopped, recovered) |
+| Duplicate startup | Original PID preserved |
+| Occupied-port and stale PID protection | Unrelated test processes remained running |
+| Fresh-clone reproducibility | Setup twice, startup, HTTP 200, health check and shutdown passed |
+| Overall QA acceptance cases | 17 passed, 0 failed, 2 partial (19 total) |
 
-17 of 19 planned acceptance tests passed. Repository security review and PR/mentor review remain partial. No failed acceptance tests were reported. Tests ran on the user's Linux lab machine with Python 3.14.4, Git 2.53.0, curl 8.18.0 and iproute2 6.19.0. Fresh-clone testing used the feature branch on the same machine, not a separate machine. 
-<img width="1821" height="992" alt="image" src="https://github.com/user-attachments/assets/beeebad2-003f-4a7c-942f-7ea88b875569" />
+The verified acceptance-case completion rate was **89.47% (17/19)**. This is a test-case count, not an official grade. The outstanding cases concern final repository security review and pull-request collaboration. The security check found no tracked runtime files or actual credentials in the displayed keyword matches, but it was not a comprehensive secret scan.
+
+Fresh-clone testing was performed in a separate directory on the same machine using the GitHub feature branch. It completed with a clean working tree. The stale PID test used a disposable unrelated process; it did not reproduce an actual kernel PID-reuse race.
+
+## Documentation and Evidence
+
+| Resource | Contents |
+| --- | --- |
+| [Networking investigation](docs/networking.md) | Hostname resolution, DNS, TCP ports and HTTP tracing |
+| [Troubleshooting scenarios](docs/troubleshooting.md) | Failure symptoms, diagnostics, root causes and recovery |
+| [QA test plan and results](docs/test-results.md) | Acceptance criteria and actual execution results |
+| [Git workflow](docs/git-workflow.md) | Feature-branch workflow and collaboration records |
+| [Execution evidence](evidence/) | Recorded terminal output and QA evidence files |
+| [Screenshot evidence](evidence/README.md) | Visual record of setup, operation, troubleshooting and safety testing |
 
 
-## Investigation and testing
+## Git Workflow and Submission
 
-- [Networking investigation](docs/networking.md)
-- [Troubleshooting scenarios](docs/troubleshooting.md)
-- [QA test plan and results](docs/test-results.md)
-- [Git workflow](docs/git-workflow.md)
-- [Evidence directory](evidence/README.md)
+- [Public GitHub repository](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit)
+- [Health-check feature branch](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/tree/feature/health-check)
+- [Pull requests](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/pulls): health-check PR creation and mentor review not yet confirmed.
+- Lab implementation and functional testing: completed and recorded.
 
-## Known limits
 
-This is an educational, single-user Linux lab, not a production HTTP server or service supervisor. No TLS, authentication, external exposure, persistence across reboot, or automatic restart is provided. Requires Linux pidfd support; the setup script checks it. The runtime page and log persist between runs. If the identity record is malformed, or a process cannot be safely identified, inspect manually instead of killing arbitrary processes. If a start is interrupted before its PID record is written, an untracked listener may need manual investigation. The project assumes the repository and runtime directories are controlled by the lab user. Do not point it at sensitive directories or use it on other machines.
-
-## Attribution
-
-Assignment: Devatrix Technologies, DevOps Engineer & Cloud Infrastructure, Week 1 brief (2026–27). Technical references for learning: [Python http.server](https://docs.python.org/3/library/http.server.html), [Python os](https://docs.python.org/3/library/os.html), [curl manual](https://curl.se/docs/manpage.html), [Git documentation](https://git-scm.com/docs), [Ubuntu command line tutorial](https://ubuntu.com/tutorials/command-line-for-beginners). Review and understand the implementation before submitting; follow the program's originality and attribution policy.
-
-## Submission
-
-Public repository: [https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit).
-Health-check branch: `feature/health-check`. Pull request URL: pending confirmation.
-Mentor review: pending.
-Lab execution: functional and safety tests verified. Final evidence sanitization, screenshots and portal submission: pending confirmation.
-](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/tree/feature/health-check)
