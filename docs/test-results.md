@@ -21,7 +21,8 @@ Results below are based on the supplied terminal outputs from 4 December 2026 (P
 | TC15 | Health check when service running | Exit 0 and healthy output | PASS | Exit 0; expected page verified before and after recovery ([health-check-results.txt](../evidence/health-check-results.txt)) |
 | TC16 | Health check when service stopped | Nonzero exit and unhealthy output | PASS | Exit 1 with service stopped ([health-check-results.txt](../evidence/health-check-results.txt)) |
 | TC17 | Fresh clone in a different directory | README steps reproduce toolkit | PASS | Feature branch cloned; setup twice; HTTP 200; healthy; stopped; clean tree ([qa-fresh-clone.txt](../evidence/qa-fresh-clone.txt)) |
-| TC18 | Feature branch and PR | Health change reviewable; mentor review requested/recorded | PARTIAL | Branch pushed at ae12c1b; PR URL and mentor review unconfirmed ([feature/health-check](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/tree/feature/health-check); [git-workflow.md](git-workflow.md)) |
+| TC18 | Review tracked files and sanitized evidence | No secrets, runtime logs or PID files tracked | PARTIAL | No runtime files tracked; ignore rules verified; keyword check limited; evidence sanitization and history review outstanding ([qa-security-review.txt](../evidence/qa-security-review.txt)) |
+| TC19 | Feature branch and PR | Health change reviewable; mentor review requested/recorded | PARTIAL | Branch pushed at ae12c1b; PR URL and mentor review unconfirmed ([feature/health-check](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/tree/feature/health-check); [git-workflow.md](git-workflow.md)) |
 
 ## Actual results summary
 

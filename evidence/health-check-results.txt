@@ -1,4 +1,28 @@
-Status: PENDING — no lab execution evidence recorded.
-Commands: pending
-Actual output: pending
-Result: pending
+=== Health Check Validation ===
+2026-12-04T23:26:09+05:00
+=== Test 01: Healthy Service ===
+Process: running (PID 112606)
+Port: listening (127.0.0.1:8080)
+HTTP: 200 OK; expected page verified.
+HEALTHY
+Health exit code: 0
+=== Stop Service ===
+Service stopped safely.
+Stop exit code: 0
+=== Test 02: Unhealthy Service ===
+Process status: PID record missing
+UNHEALTHY: no verified running service.
+Health exit code: 1
+=== Verify Port Released ===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+=== Restart Service ===
+Process status: PID record missing
+Service started: http://127.0.0.1:8080/ (PID 113109)
+Log: /home/lab-user/projects/devatrix-week-1/logs/service.log
+Start exit code: 0
+=== Test 03: Recovered Service ===
+Process: running (PID 113109)
+Port: listening (127.0.0.1:8080)
+HTTP: 200 OK; expected page verified.
+HEALTHY
+Health exit code: 0

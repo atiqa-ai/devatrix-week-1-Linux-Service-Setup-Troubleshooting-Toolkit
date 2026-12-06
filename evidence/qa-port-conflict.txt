@@ -1,0 +1,15 @@
+=== TC07: Occupied Port Protection ===
+2026-12-04T23:37:23+05:00
+=== Disposable Process ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+lab-user  114209  114205  0 23:37 pts/1    00:00:00 python3 -c import socket,time; s=socket.socket(); s.bind(("127.0.0.1",8080)); s.listen(); time.sleep(300)
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                             
+LISTEN 0      128        127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=114209,fd=3))
+=== Conflicting Startup Attempt ===
+Process status: PID record missing
+ERROR: TCP port 8080 is already in use.
+Startup rejected with exit code: 1
+=== Unrelated Process Verification ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+lab-user  114209  114205  0 23:37 pts/1    00:00:00 python3 -c import socket,time; s=socket.socket(); s.bind(("127.0.0.1",8080)); s.listen(); time.sleep(300)
+PASS: Existing test process remains running

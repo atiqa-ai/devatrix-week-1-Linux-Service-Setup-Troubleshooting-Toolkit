@@ -1,0 +1,36 @@
+=== TC17: Fresh Clone Reproducibility ===
+2026-12-04T23:37:58+05:00
+Cloning into '/home/lab-user/projects/devatrix-qa.tjydrZ'...
+=== Repository Verification ===
+/home/lab-user/projects/devatrix-qa.tjydrZ
+feature/health-check
+=== First Setup ===
+Setup complete.
+Web directory: /home/lab-user/projects/devatrix-qa.tjydrZ/run/www
+Log file: /home/lab-user/projects/devatrix-qa.tjydrZ/logs/service.log
+=== Second Setup ===
+Setup complete.
+Web directory: /home/lab-user/projects/devatrix-qa.tjydrZ/run/www
+Log file: /home/lab-user/projects/devatrix-qa.tjydrZ/logs/service.log
+=== Start Service ===
+Process status: PID record missing
+Service started: http://127.0.0.1:8080/ (PID 114342)
+Log: /home/lab-user/projects/devatrix-qa.tjydrZ/logs/service.log
+=== HTTP Verification ===
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.4
+Date: Fri, 04 Dec 2026 18:38:02 GMT
+Content-type: text/html
+Content-Length: 1162
+Last-Modified: Fri, 04 Dec 2026 18:38:01 GMT
+
+=== Health Check ===
+Process: running (PID 114342)
+Port: listening (127.0.0.1:8080)
+HTTP: 200 OK; expected page verified.
+HEALTHY
+=== Stop Service ===
+Service stopped safely.
+=== Repository Status ===
+PASS: Fresh clone reproducibility verified
+No verified running service; no process signalled.

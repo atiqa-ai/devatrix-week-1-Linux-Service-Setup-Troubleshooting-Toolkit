@@ -244,7 +244,7 @@ Fresh-clone testing was performed in a separate directory on the same machine us
 | [QA test plan and results](docs/test-results.md) | Acceptance criteria and actual execution results |
 | [Git workflow](docs/git-workflow.md) | Feature-branch workflow and collaboration records |
 | [Execution evidence](evidence/) | Recorded terminal output and QA evidence files |
-| [Screenshot evidence](evidence/README.md) | Visual record of setup, operation, troubleshooting and safety testing |
+| [Screenshot evidence](evidence/screenshots/README.md) | Visual record of setup, operation, troubleshooting and safety testing |
 
 
 ## Git Workflow and Submission
