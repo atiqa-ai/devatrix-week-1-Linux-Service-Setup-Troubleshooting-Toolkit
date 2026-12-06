@@ -69,4 +69,4 @@ Validated occupied-port conflict handling and stale PID protection. Both unrelat
 | Process safety | Both unrelated test processes preserved |
 | Functional, safety and reproducibility QA | 17/17 technical cases passed |
 
-The screenshots complement the recorded text evidence and QA report. Repository security review and Git collaboration are tracked separately; this evidence page does not establish mentor approval or final submission.
+The screenshots complement the recorded text evidence and QA report. Repository security review and Git collaboration are tracked separately.
