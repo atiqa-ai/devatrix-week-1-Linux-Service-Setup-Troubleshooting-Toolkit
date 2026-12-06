@@ -10,8 +10,7 @@ getent ahostsv4 localhost
 cat /etc/hosts
 ```
 
-`getent` uses the system name-service configuration. `localhost` normally resolves locally (often via `/etc/hosts`); this is not proof of an external DNS query. DNS maps domain names to resource records such as IP addresses. If the VM has internet access, `getent ahostsv4 example.com` can demonstrate resolution of a public hostname (no request to its web service is necessary). Do not claim an external DNS lookup was performed if it was not observed.
-
+`getent` uses the system name-service configuration. `localhost` normally resolves locally (often via `/etc/hosts`). DNS maps domain names to resource records such as IP addresses. If the VM has internet access, `getent ahostsv4 example.com` can demonstrate resolution of a public hostname (no request to its web service is necessary). 
 ## TCP listener and process
 
 ```bash
