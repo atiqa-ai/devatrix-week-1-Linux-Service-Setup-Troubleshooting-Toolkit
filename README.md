@@ -32,6 +32,7 @@ The toolkit covers:
 
 ## Architecture
 
+```mermaid
 flowchart TD
     A["Linux Lab Environment"] --> B["Bash Lifecycle Management"]
     A --> C["Python HTTP Server"]
@@ -50,7 +51,7 @@ flowchart TD
     C1 --> C3["permission-test.txt"]
 
     D --> D1["Process Identity"]
-    D --> D2["TCP Port Availability"]
+    D --> D2["TCP Listening Port"]
     D --> D3["HTTP Response & Content"]
 
     classDef primary fill:#163A5F,stroke:#163A5F,color:#fff
@@ -60,7 +61,7 @@ flowchart TD
     class A primary
     class B,C,D component
     class B1,B2,B3,B4,C1,C2,C3,D1,D2,D3 detail
-
+```
 
 The service binds to the loopback interface and listens on TCP port 8080 by default. Runtime content is stored in `run/www/`; service logs and the process identity record remain outside the served directory.
 
