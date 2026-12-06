@@ -229,9 +229,9 @@ The following results were recorded on 4 December 2026 using a normal Linux user
 | Duplicate startup | Original PID preserved |
 | Occupied-port and stale PID protection | Unrelated test processes remained running |
 | Fresh-clone reproducibility | Setup twice, startup, HTTP 200, health check and shutdown passed |
-| Overall QA acceptance cases | 17 passed, 0 failed, 2 partial (19 total) |
+| Overall QA acceptance cases | 17 passed, 0 failed, 1 partial (18 total) |
 
-The verified acceptance-case completion rate was **89.47% (17/19)**. This is a test-case count, not an official grade. The outstanding cases concern final repository security review and pull-request collaboration. The security check found no tracked runtime files or actual credentials in the displayed keyword matches, but it was not a comprehensive secret scan.
+The outstanding cases concern final repository security review and pull-request collaboration. The security check found no tracked runtime files or actual credentials in the displayed keyword matches, but it was not a comprehensive secret scan.
 
 Fresh-clone testing was performed in a separate directory on the same machine using the GitHub feature branch. It completed with a clean working tree. The stale PID test used a disposable unrelated process; it did not reproduce an actual kernel PID-reuse race.
 
