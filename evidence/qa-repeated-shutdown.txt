@@ -1,0 +1,13 @@
+=== TC08/TC09: Safe and Repeated Shutdown ===
+2026-12-04T23:37:07+05:00
+=== First Shutdown ===
+Service stopped safely.
+Exit code: 0
+=== PID Record Verification ===
+PASS: PID record removed
+=== Second Shutdown ===
+Process status: PID record missing
+No verified running service; no process signalled.
+Exit code: 0
+=== Port Verification ===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess

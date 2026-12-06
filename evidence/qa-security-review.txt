@@ -1,0 +1,34 @@
+=== TC18: Repository Security Review ===
+=== Tracked Files ===
+.env.example
+.gitignore
+README.md
+dependencies.txt
+docs/git-workflow.md
+docs/networking.md
+docs/test-results.md
+docs/troubleshooting.md
+evidence/README.md
+evidence/environment.txt
+evidence/fault-01-wrong-port.txt
+evidence/fault-02-stopped-service.txt
+evidence/fault-03-permissions.txt
+evidence/health-check-results.txt
+evidence/networking-outputs.txt
+evidence/screenshots/.gitkeep
+evidence/service-validation.txt
+evidence/setup-validation.txt
+src/common.sh
+src/health.sh
+src/process_guard.py
+src/setup.sh
+src/start.sh
+src/stop.sh
+src/web/index.html
+=== Sensitive Runtime Files Check ===
+=== Gitignore Verification ===
+.gitignore:1:.env	.env
+.gitignore:5:run/	run/service.pid
+.gitignore:4:logs/	logs/service.log
+=== Secret Pattern Review ===
+docs/test-results.md:24:| TC18 | Review tracked files and sanitized evidence | No secrets, runtime logs or PID files tracked | Pending |
