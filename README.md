@@ -64,9 +64,6 @@ The default port is 8080; to start on an alternative unused non-privileged port,
 
 This is an educational, single-user Linux lab, not a production HTTP server or service supervisor. No TLS, authentication, external exposure, persistence across reboot, or automatic restart is provided. Requires Linux pidfd support; the setup script checks it. The runtime page and log persist between runs. If the identity record is malformed, or a process cannot be safely identified, inspect manually instead of killing arbitrary processes. If a start is interrupted before its PID record is written, an untracked listener may need manual investigation. The project assumes the repository and runtime directories are controlled by the lab user. Do not point it at sensitive directories or use it on other machines.
 
-## Attribution
-
-Assignment: Devatrix Technologies, DevOps Engineer & Cloud Infrastructure, Week 1 brief (2026–27). Technical references for learning: [Python http.server](https://docs.python.org/3/library/http.server.html), [Python os](https://docs.python.org/3/library/os.html), [curl manual](https://curl.se/docs/manpage.html), [Git documentation](https://git-scm.com/docs), [Ubuntu command line tutorial](https://ubuntu.com/tutorials/command-line-for-beginners). Review and understand the implementation before submitting; follow the program's originality and attribution policy.
 
 ## Submission
 
