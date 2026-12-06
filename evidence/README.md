@@ -58,18 +58,7 @@ Validated occupied-port conflict handling and stale PID protection. Both unrelat
 
 <img width="1835" height="732" alt="Occupied-port and stale PID process safety testing" src="https://github.com/user-attachments/assets/80ecd7e4-41eb-423e-803b-2b4731e50789" />
 
-## Validation Summary
 
-| Validation area | Observed result |
-|---|---|
-| Setup integrity | 3/3 checksum checks passed |
-| Service accessibility | HTTP 200 OK |
-| Fault recovery | 3/3 scenarios resolved |
-| Health-check scenarios | 3/3 passed |
-| Process safety | Both unrelated test processes preserved |
-| Functional, safety and reproducibility QA | 17/17 technical cases passed |
-
-The screenshots complement the recorded text evidence and QA report. Repository security review and Git collaboration are tracked separately.
 # Execution evidence
 
 Collected on 4 December 2026. The evidence below is recorded in the local project. This documentation update does not replace raw evidence.
@@ -89,3 +78,17 @@ Collected on 4 December 2026. The evidence below is recorded in the local projec
 | qa-stale-pid.txt | Stale record and unrelated process protection |
 | qa-fresh-clone.txt | Reproducibility from feature branch |
 | qa-security-review.txt | Initial tracked-file and ignore-rule reviewed |
+
+
+## Validation Summary
+
+| Validation area | Observed result |
+|---|---|
+| Setup integrity | 3/3 checksum checks passed |
+| Service accessibility | HTTP 200 OK |
+| Fault recovery | 3/3 scenarios resolved |
+| Health-check scenarios | 3/3 passed |
+| Process safety | unrelated test processes preserved |
+| Functional, safety and reproducibility QA | technical cases passed |
+
+The screenshots complement the recorded text evidence and QA report. Repository security review and Git collaboration are tracked separately.
