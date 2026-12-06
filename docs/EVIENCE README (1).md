@@ -16,6 +16,5 @@ Collected on 4 December 2026. The evidence below is recorded in the local projec
 | qa-port-conflict.txt | Occupied port and unrelated listener protection |
 | qa-stale-pid.txt | Stale record and unrelated process protection |
 | qa-fresh-clone.txt | Reproducibility from feature branch |
-| qa-security-review.txt | Initial tracked-file and ignore-rule review |
+| qa-security-review.txt | Initial tracked-file and ignore-rule reviewed |
 
-13 text files, 552 lines before final normalization/redaction. Screenshots have not been independently reviewed. Add actual screenshots of the running page and relevant test outputs; redact personal paths, usernames, host identifiers and any secrets. Keep raw runtime logs and PID files ignored. Do not publish secrets or hypothetical output. Current-file redaction does not erase earlier Git history.
