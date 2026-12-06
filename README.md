@@ -228,13 +228,8 @@ Fresh-clone testing was performed in a separate directory on the same machine us
 | [QA test plan and results](docs/test-results.md) | Acceptance criteria and actual execution results |
 | [Git workflow](docs/git-workflow.md) | Feature-branch workflow and collaboration records |
 | [Execution evidence](evidence/) | Recorded terminal output and QA evidence files |
-| [Screenshot evidence](evidence/screenshots.md) | Visual record of setup, operation, troubleshooting and safety testing |
+| [Screenshot evidence](evidence/README.md) | Visual record of setup, operation, troubleshooting and safety testing |
 
-## Limitations
-
-This toolkit is designed for an educational, single-user Linux lab, not production service hosting. It does not provide TLS, authentication, external network exposure, automatic restart or persistence across reboot. Linux pidfd support is required.
-
-Runtime files persist between executions. A malformed process record or an interrupted startup may require manual investigation; do not terminate arbitrary processes to resolve a conflict. Keep the repository and runtime directories under the lab user's control, and do not serve sensitive directories. Cross-machine compatibility has not been independently tested.
 
 ## Git Workflow and Submission
 
@@ -243,12 +238,3 @@ Runtime files persist between executions. A malformed process record or an inter
 - [Pull requests](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/pulls): health-check PR creation and mentor review not yet confirmed.
 - Lab implementation and functional testing: completed and recorded; final security review and submission remain unconfirmed.
 
-## Attribution and References
-
-Developed for Devatrix Technologies, DevOps Engineer & Cloud Infrastructure, Week 1 (2026–27). The project follows the assignment's local-lab scope and originality and attribution requirements.
-
-- [Python HTTP server documentation](https://docs.python.org/3/library/http.server.html)
-- [Python OS interfaces and pidfd documentation](https://docs.python.org/3/library/os.html)
-- [curl manual](https://curl.se/docs/manpage.html)
-- [Git documentation](https://git-scm.com/docs)
-- [Ubuntu command line tutorial](https://ubuntu.com/tutorials/command-line-for-beginners)
