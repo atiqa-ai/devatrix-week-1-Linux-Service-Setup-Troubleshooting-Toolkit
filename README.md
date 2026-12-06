@@ -36,14 +36,21 @@ The health script is introduced through the required feature-branch pull request
 
 The default port is 8080; to start on an alternative unused non-privileged port, use `SERVICE_PORT=8082 ./src/start.sh`. Stop the existing instance first. Health and stop read the port from the recorded process identity. `.env.example` documents the configuration; scripts do not automatically source `.env` files. Commands in the documentation assume the default port.
 
-## Expected behavior (illustrative, not measured)
+## Verified lab results — 4 December 2026
 
-- Setup succeeds twice without overwriting runtime files.
-- Start records the managed PID and serves the page with HTTP 200.
-- Health returns 0 when the managed process, port and HTTP page are healthy, and nonzero otherwise.
-- Stop sends SIGTERM only to the verified managed process. No forced kill is attempted.
+| Validation | Observed result |
+|---|---|
+| Setup idempotency | Two consecutive setups; all three SHA-256 checks passed |
+| Local HTTP service | HTTP 200; 1,162-byte HTML page; loopback port 8080 |
+| Duplicate startup | PID unchanged (110973) |
+| Wrong port / stopped service | Connection refused (curl exit 7); HTTP 200 restored |
+| File permissions | Mode 644 → 000 → 644; HTTP 200 → 404 → 200 |
+| Health check | Healthy / stopped / recovered exit codes 0 / 1 / 0 |
+| Occupied port | Start refused (exit 1); disposable listener survived |
+| Stale PID record | Unrelated sleep process survived; stale record removed |
+| Fresh clone | Setup twice, start, HTTP 200, health and stop succeeded |
 
-Actual results and screenshots will be added after running the tests in the lab VM.
+17 of 19 planned acceptance tests passed. Repository security review and PR/mentor review remain partial. No failed acceptance tests were reported. Tests ran on the user's Linux lab machine with Python 3.14.4, Git 2.53.0, curl 8.18.0 and iproute2 6.19.0. Fresh-clone testing used the feature branch on the same machine, not a separate machine. See the QA report for scope and limitations.
 
 ## Investigation and testing
 
@@ -63,7 +70,7 @@ Assignment: Devatrix Technologies, DevOps Engineer & Cloud Infrastructure, Week 
 
 ## Submission
 
-Public repository URL: pending.
-Health-check pull request URL: pending.
+Public repository: [https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit).
+Health-check branch: `feature/health-check`. Pull request URL: pending confirmation.
 Mentor review: pending.
-Lab execution and test evidence: pending.
+Lab execution: functional and safety tests verified. Final evidence sanitization, screenshots and portal submission: pending confirmation.
