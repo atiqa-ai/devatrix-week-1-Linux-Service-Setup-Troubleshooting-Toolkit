@@ -14,7 +14,7 @@
 
 <img width="1835" height="1022" alt="networking health check" src="https://github.com/user-attachments/assets/ca426ca7-14fe-402e-9c92-5fed446cf359" />
 
-### Wrongport recovery
+### Wrong port recovery
 <img width="1835" height="446" alt="wrong port recovery" src="https://github.com/user-attachments/assets/4f3ff09b-dc31-4576-b38c-75f14fced6c1" />
 
 ### Stopped service recovery
