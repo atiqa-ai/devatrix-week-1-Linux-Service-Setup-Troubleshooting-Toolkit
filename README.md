@@ -1,4 +1,4 @@
-# Linux Service Setup & Troubleshooting Toolkit
+[# Linux Service Setup & Troubleshooting Toolkit
 
 Devatrix Technologies — Week 1: Linux, Git & Networking Foundations.
 
@@ -76,3 +76,4 @@ Public repository: [https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Se
 Health-check branch: `feature/health-check`. Pull request URL: pending confirmation.
 Mentor review: pending.
 Lab execution: functional and safety tests verified. Final evidence sanitization, screenshots and portal submission: pending confirmation.
+](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/tree/feature/health-check)
