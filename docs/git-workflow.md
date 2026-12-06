@@ -1,26 +1,26 @@
 # Git collaboration workflow
 
-The official brief requires adding the health-check script on a feature branch and opening a pull request for mentor review. This source bundle includes the finished health script for convenience, but do not add it to the initial/main commit.
+The official brief requires the health-check change to be added through a feature branch and reviewed by a mentor.
 
-From the existing project repository, on main, after copying source and documentation:
+## Recorded implementation history
 
-```bash
-git status --short
-git add -- . ':!src/health.sh'
-git diff --cached --name-only
-# Confirm src/health.sh is not listed; then commit the core files.
-git commit -m "feat: implement Linux service setup and lifecycle toolkit"
-git push -u origin main
-```
+| Commit | Purpose |
+|---|---|
+| e2b4990 | Remote initial README |
+| 84820cc | Core toolkit implementation |
+| 8785c7e | Merge local and remote histories |
+| 2a0eb03 | Core lifecycle, networking and fault evidence |
+| 0b56279 | Add health-check script and test evidence |
+| ae12c1b | Sanitize health-check evidence path |
 
-During the health-check phase:
+Both branches were pushed successfully; `feature/health-check` was synchronized at ae12c1b. The recorded feature diff added `src/health.sh` and updated `evidence/health-check-results.txt`.
 
-```bash
-git switch -c feature/health-check
-git add src/health.sh
-git diff --cached
-git commit -m "feat: add local service health check"
-git push -u origin feature/health-check
-```
+## Review and closure
 
-Open a pull request on GitHub from feature/health-check into main. Include purpose, changes, actual testing evidence when available, and request mentor review. Record the PR URL and actual review outcome in README. Merge only after review if appropriate; do not fabricate approval. If the branch already exists, switch to it instead of creating a duplicate. Keep final documentation/evidence synchronized with the submission branch. Review all source and comply with the originality policy; do not submit work you cannot explain.
+- Base: `main`; head: `feature/health-check`.
+- [Open pull request creation page](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/compare/main...feature/health-check?expand=1).
+- Actual pull request URL: pending confirmation.
+- Mentor review: pending. Request review, record actual outcome and merge only after appropriate approval.
+- Keep documentation and evidence synchronized with the feature branch and final main branch.
+
+No force push is needed. The earlier home directory path is still present in commit history even after current-file redaction.
