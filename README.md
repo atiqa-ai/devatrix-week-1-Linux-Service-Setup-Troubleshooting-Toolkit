@@ -32,20 +32,35 @@ The toolkit covers:
 
 ## Architecture
 
-```text
-Linux lab
-  |
-  +-- Bash lifecycle scripts (setup / start / stop)
-  |     +-- Python process guard
-  |     +-- Lifecycle lock and PID record
-  |     +-- Service logs
-  |
-  +-- Python HTTP server (127.0.0.1:8080)
-  |     +-- run/www/index.html
-  |     +-- run/www/permission-test.txt
-  |
-  +-- Health check (process + TCP port + HTTP response)
-```
+flowchart TD
+    A["Linux Lab Environment"] --> B["Bash Lifecycle Management"]
+    A --> C["Python HTTP Server"]
+    A --> D["Service Health Check"]
+
+    B --> B1["Setup · Start · Stop"]
+    B --> B2["Python Process Guard"]
+    B --> B3["Lifecycle Lock & PID Record"]
+    B --> B4["Service Logs"]
+
+    B1 -->|Manage service| C
+    B2 -->|Verify process identity| C
+
+    C --> C1["127.0.0.1:8080"]
+    C1 --> C2["index.html"]
+    C1 --> C3["permission-test.txt"]
+
+    D --> D1["Process Identity"]
+    D --> D2["TCP Port Availability"]
+    D --> D3["HTTP Response & Content"]
+
+    classDef primary fill:#163A5F,stroke:#163A5F,color:#fff
+    classDef component fill:#E8F0F8,stroke:#527DA5,color:#163A5F
+    classDef detail fill:#F5F7FA,stroke:#94A3B8,color:#334155
+
+    class A primary
+    class B,C,D component
+    class B1,B2,B3,B4,C1,C2,C3,D1,D2,D3 detail
+
 
 The service binds to the loopback interface and listens on TCP port 8080 by default. Runtime content is stored in `run/www/`; service logs and the process identity record remain outside the served directory.
 
@@ -236,5 +251,5 @@ Fresh-clone testing was performed in a separate directory on the same machine us
 - [Public GitHub repository](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit)
 - [Health-check feature branch](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/tree/feature/health-check)
 - [Pull requests](https://github.com/atiqa-ai/devatrix-week-1-Linux-Service-Setup-Troubleshooting-Toolkit/pulls): health-check PR creation and mentor review not yet confirmed.
-- Lab implementation and functional testing: completed and recorded; final security review and submission remain unconfirmed.
+- Lab implementation and functional testing: completed and recorded.
 
