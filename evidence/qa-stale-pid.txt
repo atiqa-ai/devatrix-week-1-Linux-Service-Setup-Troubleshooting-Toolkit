@@ -1,0 +1,14 @@
+=== TC10: Stale PID Protection ===
+2026-12-04T23:37:47+05:00
+=== Unrelated Test Process ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+lab-user  114250  114247  0 23:37 pts/1    00:00:00 sleep 300
+=== Simulate Incorrect PID Record ===
+=== Attempt Safe Shutdown ===
+Process status: process command line differs
+No verified running service; no process signalled.
+=== Verify Unrelated Process Survived ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+lab-user  114250  114247  0 23:37 pts/1    00:00:00 sleep 300
+PASS: Stale PID record removed
+PASS: Unrelated process was not terminated
