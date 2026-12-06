@@ -50,7 +50,9 @@ The default port is 8080; to start on an alternative unused non-privileged port,
 | Stale PID record | Unrelated sleep process survived; stale record removed |
 | Fresh clone | Setup twice, start, HTTP 200, health and stop succeeded |
 
-17 of 19 planned acceptance tests passed. Repository security review and PR/mentor review remain partial. No failed acceptance tests were reported. Tests ran on the user's Linux lab machine with Python 3.14.4, Git 2.53.0, curl 8.18.0 and iproute2 6.19.0. Fresh-clone testing used the feature branch on the same machine, not a separate machine. See the QA report for scope and limitations.
+17 of 19 planned acceptance tests passed. Repository security review and PR/mentor review remain partial. No failed acceptance tests were reported. Tests ran on the user's Linux lab machine with Python 3.14.4, Git 2.53.0, curl 8.18.0 and iproute2 6.19.0. Fresh-clone testing used the feature branch on the same machine, not a separate machine. 
+<img width="1821" height="992" alt="image" src="https://github.com/user-attachments/assets/beeebad2-003f-4a7c-942f-7ea88b875569" />
+
 
 ## Investigation and testing
 
